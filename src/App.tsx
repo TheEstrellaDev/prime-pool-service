@@ -4,7 +4,7 @@ import { useLanguage } from './i18n/LanguageProvider'
 
 const phone = '+17867220121'
 const publicBase = import.meta.env.BASE_URL
-const photoPaths = ['foto-1-piscina-riptide.jpg', 'foto-3-camioneta-trasera.jpg', 'foto-4-camioneta-lateral.jpg'].map((path) => `${publicBase}img/${path}`)
+const photoPaths = ['foto-1-piscina-riptide.jpg', 'pool-tropical.jpg', 'foto-1-piscina-riptide.jpg'].map((path) => `${publicBase}img/${path}`)
 
 function whatsappLink(message: string) {
   return `https://wa.me/${phone.replace('+', '')}?text=${encodeURIComponent(message)}`
@@ -87,12 +87,14 @@ function App() {
         </section>
 
         <section className="about-section" id="nosotros">
-          <div className="container about-grid"><div className="about-image"><img src={`${publicBase}img/logo-grafico.jpg`} alt={copy.about.imageAlt} loading="lazy" /><span className="image-stamp"><Waves size={17} aria-hidden="true" /> MIAMI · FL</span></div>
+          <div className="container about-grid"><div className="about-image"><img src={`${publicBase}img/prime-pool-mark.jpg`} alt={copy.gallery.adAlt} loading="lazy" /><span className="image-stamp"><Waves size={17} aria-hidden="true" /> MIAMI · FL</span></div>
             <div className="about-copy"><p className="eyebrow">{copy.about.eyebrow}</p><h2>{copy.about.title}</h2><p className="about-description">{copy.about.description}</p><div className="promise-list">{copy.about.promises.map(([title, description], index) => <div className="promise" key={title}><span className="promise-num">0{index + 1}</span><div><h3>{title}</h3><p>{description}</p></div></div>)}</div><a className="text-link" href={`tel:${phone}`}>{copy.contact.phoneLabel}<ArrowRight size={15} aria-hidden="true" /></a></div>
           </div>
         </section>
 
-        <section className="section gallery-section" id="galeria"><div className="container"><div className="gallery-heading"><div className="section-heading"><p className="eyebrow">{copy.gallery.eyebrow}</p><h2>{copy.gallery.title}</h2></div><p>{copy.gallery.description}</p></div><div className="gallery-grid">{photoPaths.map((path, index) => <figure className={`gallery-photo gallery-photo-${index + 1}`} key={path}><img src={path} alt={copy.gallery.alts[index]} loading="lazy" /><figcaption><span>0{index + 1}</span><span>PRIME POOL SERVICE</span></figcaption></figure>)}</div></div></section>
+        <section className="section gallery-section" id="galeria"><div className="container"><div className="gallery-heading"><div className="section-heading"><p className="eyebrow">{copy.gallery.eyebrow}</p><h2>{copy.gallery.title}</h2></div><p>{copy.gallery.description}</p></div><div className="gallery-grid">{photoPaths.map((path, index) => <figure className={`gallery-photo gallery-photo-${index + 1}`} key={`${path}-${index}`}><img src={path} alt={copy.gallery.alts[index]} loading="lazy" /><figcaption><span>0{index + 1}</span><span>PRIME POOL SERVICE</span></figcaption></figure>)}</div>
+          <div className="video-feature"><div className="video-copy"><p className="eyebrow"><span className="eyebrow-mark"><Waves size={13} aria-hidden="true" /></span>{copy.gallery.videoEyebrow}</p><h3>{copy.gallery.videoTitle}</h3><p>{copy.gallery.videoDescription}</p><span className="video-meta"><span className="status-dot" /> {copy.gallery.videoLabel}</span></div><div className="video-frame"><video controls playsInline preload="metadata" poster={photoPaths[1]} aria-label={copy.gallery.videoLabel}><source src={`${publicBase}videos/pool-service.mp4`} type="video/mp4" />{copy.gallery.videoFallback}</video><span className="video-frame-label">PRIME POOL SERVICE <span>·</span> MIAMI, FL</span></div></div>
+        </div></section>
 
         <section className="contact-section" id="contacto"><div className="container contact-grid"><div className="contact-copy"><p className="eyebrow eyebrow-light">{copy.contact.eyebrow}</p><h2>{copy.contact.title}</h2><p>{copy.contact.description}</p><p className="contact-area"><span className="status-dot" />{copy.footer.area}</p></div><div className="contact-card"><div className="contact-card-top"><span className="contact-symbol"><Droplets size={21} aria-hidden="true" /></span><span>PRIME POOL SERVICE</span></div><h3>{copy.contact.cardTitle}</h3><p>{copy.contact.cardText}</p><a className="contact-number" href={`tel:${phone}`}>+1 786-722-0121<ArrowRight size={18} aria-hidden="true" /></a><a className="button button-primary contact-button" href={whatsappLink(copy.whatsapp)} target="_blank" rel="noreferrer">{copy.contact.whatsapp}<ArrowRight size={16} aria-hidden="true" /></a></div></div></section>
       </main>
