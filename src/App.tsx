@@ -3,7 +3,8 @@ import { ArrowDown, ArrowRight, Check, Droplets, Menu, Phone, Waves, X } from 'l
 import { useLanguage } from './i18n/LanguageProvider'
 
 const phone = '+17867220121'
-const photoPaths = ['/img/foto-1-piscina-riptide.jpg', '/img/foto-3-camioneta-trasera.jpg', '/img/foto-4-camioneta-lateral.jpg']
+const publicBase = import.meta.env.BASE_URL
+const photoPaths = ['foto-1-piscina-riptide.jpg', 'foto-3-camioneta-trasera.jpg', 'foto-4-camioneta-lateral.jpg'].map((path) => `${publicBase}img/${path}`)
 
 function whatsappLink(message: string) {
   return `https://wa.me/${phone.replace('+', '')}?text=${encodeURIComponent(message)}`
@@ -86,7 +87,7 @@ function App() {
         </section>
 
         <section className="about-section" id="nosotros">
-          <div className="container about-grid"><div className="about-image"><img src="/img/logo-grafico.jpg" alt={copy.about.imageAlt} loading="lazy" /><span className="image-stamp"><Waves size={17} aria-hidden="true" /> MIAMI · FL</span></div>
+          <div className="container about-grid"><div className="about-image"><img src={`${publicBase}img/logo-grafico.jpg`} alt={copy.about.imageAlt} loading="lazy" /><span className="image-stamp"><Waves size={17} aria-hidden="true" /> MIAMI · FL</span></div>
             <div className="about-copy"><p className="eyebrow">{copy.about.eyebrow}</p><h2>{copy.about.title}</h2><p className="about-description">{copy.about.description}</p><div className="promise-list">{copy.about.promises.map(([title, description], index) => <div className="promise" key={title}><span className="promise-num">0{index + 1}</span><div><h3>{title}</h3><p>{description}</p></div></div>)}</div><a className="text-link" href={`tel:${phone}`}>{copy.contact.phoneLabel}<ArrowRight size={15} aria-hidden="true" /></a></div>
           </div>
         </section>
